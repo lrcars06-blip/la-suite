@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Suite · Bar à cocktails & restaurant</title>
+<meta name="description" content="La Suite : cocktails, cuisine et soirées DJ, juste derrière La Caravane.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Pacifico&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0811;--bg2:#2e101b;--deep:#12040a;--ink:#f7ead9;--mute:#cdbfb4;--red:#ff4d3a;--lil:#d3b4ff;--line:#5a2533;--gold:#e9b964;--sky1:#07060f;--sky2:#2c1436;--bld:#2a0d17;--bld2:#4b1827;--bld3:#1a070e;--ground:#0d0508}
+:root[data-pal=vert]{--bg:#0c2621;--bg2:#12342d;--deep:#071a16;--line:#2a5147;--sky1:#040c0a;--sky2:#174339;--bld:#0b241f;--bld2:#183d35;--bld3:#06150f;--ground:#06120f}
+:root[data-pal=nuit]{--bg:#0a1424;--bg2:#101f36;--deep:#060c18;--line:#26405f;--sky1:#04060d;--sky2:#15305a;--bld:#0c1a2e;--bld2:#1b3454;--bld3:#07101d;--ground:#050a14}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+h1,h2,h3{font-family:Syne,"Arial Black",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:22px}
+p{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,96px)}
+.in{max-width:1240px;margin:0 auto}
+section[id]{scroll-margin-top:70px}
+.ph{display:inline-block;border:1px dashed var(--lil);color:var(--lil);border-radius:6px;padding:0 6px;font-size:.92em;white-space:nowrap}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{background:#ff6a4f}
+.ghost{background:rgba(7,26,22,.4);border:1.5px solid var(--ink);color:var(--ink)}
+.ghost:hover{background:rgba(246,231,221,.1)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
+
+/* navigation */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;transition:background .3s}
+nav.solid{background:rgba(7,26,22,.92);backdrop-filter:blur(8px)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--ink);font-weight:500;opacity:.8}
+nav ul a:hover{opacity:1}
+
+/* entrée animée */
+#entry{position:relative;height:340svh;background:var(--sky1)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0}
+.layer>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#inside{opacity:0}
+.copy{position:absolute;left:0;right:0;top:0;padding-top:calc(96px + env(safe-area-inset-top,0px));opacity:0;pointer-events:none}
+.copy .in{max-width:1240px}
+.copy .box{max-width:min(52%,660px)}
+.copy h1{font-size:clamp(56px,6.5vw,120px);white-space:nowrap;text-shadow:0 0 34px rgba(255,77,46,.5)}
+.copy p{font-size:clamp(17px,1.7vw,21px);margin:14px 0 22px;max-width:30ch}
+.copy .row{display:flex;gap:12px;flex-wrap:wrap}
+.copy.on{pointer-events:auto}
+.cue{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-weight:700;font-size:15px;opacity:0;text-align:center;white-space:nowrap;pointer-events:none}
+.cue span{display:block;font-size:22px}
+#skip{position:absolute;right:max(5vw,16px);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:rgba(7,26,22,.6);color:var(--ink);border:1px solid rgba(246,231,221,.4);border-radius:999px;padding:8px 16px;font:500 14px "DM Sans",sans-serif;cursor:pointer;min-height:40px;z-index:3}
+.board{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 32px));transform:translate(-50%,-46%);background:#120c10;border:2px solid #3b2a33;border-radius:18px;padding:26px 28px;box-shadow:0 0 0 8px #24161d,0 30px 80px rgba(0,0,0,.6);opacity:0}
+.board h2{font-size:clamp(30px,4vw,44px);color:var(--ink)}
+.board .sub{color:var(--lil);margin:4px 0 12px}
+.board .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:10px;border-bottom:1px dashed #4a3540}
+.board .item b{font-size:18px}
+.board .item i{grid-column:1;font-style:normal;color:var(--mute);font-size:14px}
+.board .item em{grid-row:1;grid-column:2;font-style:normal;font-weight:700;color:var(--red);white-space:nowrap;font-size:18px}
+.board .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+.board .foot a{color:var(--ink);font-weight:700}
+.dance{animation:bob .46s ease-in-out infinite alternate;transform-box:fill-box}
+.beam{transform-box:fill-box;transform-origin:50% 0;animation:sweep 3.2s ease-in-out infinite alternate}
+.ball{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{to{transform:translateY(-9px)}}
+@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{50%{transform:translateY(6px)}}
+.cue span{animation:nudge 1.4s infinite}
+@media(prefers-reduced-motion:reduce){.dance,.beam,.ball,.cue span{animation:none}}
+
+/* sections */
+.concept .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.concept p{font-size:18px;color:var(--mute);margin-top:18px;max-width:52ch}
+.night{display:grid;border-left:3px solid var(--line);padding-left:24px}
+.night div{position:relative;padding-block:14px}
+.night div::before{content:"";position:absolute;left:-33px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--lil)}
+.night div.on::before{background:var(--red);border-color:var(--red);box-shadow:0 0 14px var(--red)}
+.night b{font-family:Syne,sans-serif;font-size:24px;display:block}
+.night span{color:var(--mute)}
+.carte{background:var(--ink);color:#1b1512}
+.carte .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.carte .note{color:#6b5f57;font-size:14px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.menu h3{border-bottom:2px solid #1b1512;padding-bottom:8px;margin-bottom:6px}
+.menu .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding-block:14px;border-bottom:1px solid #d8c9bd}
+.menu .item b{font-size:18px}
+.menu .item i{grid-column:1;font-style:normal;color:#6b5f57;font-size:15px}
+.menu .item em{grid-row:1;grid-column:2;font-style:normal;font-weight:700;white-space:nowrap}
+.agenda .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.dj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dj article{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.dj .day{font-family:Syne,sans-serif;font-size:30px;font-weight:800;color:var(--red)}
+.dj .hr{color:var(--lil);font-weight:500}
+.dj p{color:var(--mute)}
+.infos{background:var(--bg2)}
+.infos .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.infos h3{margin-bottom:12px}
+.infos dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.infos dt{color:var(--mute)}
+.infos dd{margin:0}
+.resa .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.resa p.lead{color:var(--mute);font-size:18px;margin-top:16px;max-width:42ch}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px "DM Sans",sans-serif;background:var(--deep);color:var(--ink);border:1px solid #3f6a5f;border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+form .btn{grid-column:1/-1;justify-self:start}
+#ok{grid-column:1/-1;background:rgba(201,182,255,.12);border:1px solid var(--lil);border-radius:10px;padding:12px 14px}
+.soc{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.soc a{border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:500}
+footer{background:var(--deep);color:var(--mute);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer button{background:none;border:0;color:var(--lil);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:900px){.dj{grid-template-columns:repeat(2,minmax(0,1fr))}.infos .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.infos .in>div:last-child{grid-column:1/-1}}
+@media(max-width:720px){.concept .in,.resa .in,.menu{grid-template-columns:minmax(0,1fr)}nav ul{display:none}.copy .box{max-width:100%}.copy{bottom:0}.copy h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.copy p{margin-top:0;max-width:26ch;text-shadow:0 2px 10px #000}.copy .row{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(76px + env(safe-area-inset-bottom,0px))}.cue{bottom:calc(20px + env(safe-area-inset-bottom,0px));left:max(5vw,16px);transform:none;text-align:left}}
+@media(max-width:600px){.dj,.infos .in{grid-template-columns:minmax(0,1fr)}.infos .in>div:last-child{grid-column:auto}form{grid-template-columns:minmax(0,1fr)}.copy p{max-width:24ch}.board{padding:20px}}
+
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 1.1s ease-in-out infinite alternate}
+.wave{transform-box:fill-box;transform-origin:50% 0;animation:wave .7s ease-in-out infinite alternate}
+.eqb{transform-box:fill-box;transform-origin:50% 100%;animation:eq .5s ease-in-out infinite alternate}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes tw{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.sway,.wave,.eqb,.tw{animation:none}}
+.board{background:#160b12;border-color:var(--gold);box-shadow:0 0 0 8px #2a121c,0 30px 80px rgba(0,0,0,.6)}
+.board .item em{color:var(--gold)}
+#pal{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;background:rgba(10,5,8,.82);border:1px solid rgba(247,234,217,.25);border-radius:999px;padding:6px 10px 6px 14px;font-size:13px;backdrop-filter:blur(8px)}
+#pal button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+#pal button[aria-pressed=true]{border-color:#fff}
+@media(max-width:720px){#pal span{display:none}#pal{padding:6px}.cue{left:50%;transform:translateX(-50%);text-align:center}}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="gut"><div class="in">
+  <a class="logo" href="#top">La Suite</a>
+  <ul><li><a href="#concept">Le concept</a></li><li><a href="#carte">La carte</a></li><li><a href="#agenda">Soirées</a></li><li><a href="#infos">Infos</a></li></ul>
+  <a class="btn" href="#resa">Réserver</a>
+</div></nav>
+
+<header id="entry"><a id="top"></a>
+ <div class="stage" id="stage">
+
+  <!-- Dehors : la rue, la voiture et La Caravane, la devanture de La Suite -->
+  <div class="layer" id="outside">
+   <svg id="world" viewBox="0 -200 1600 1100" preserveAspectRatio="xMidYMid slice" aria-label="Une voiture tracte La Caravane et se gare devant La Suite">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+     <radialGradient id="halo"><stop offset="0" stop-color="#ff4d3a" stop-opacity=".6"/><stop offset="1" stop-color="#ff4d3a" stop-opacity="0"/></radialGradient>
+     <radialGradient id="warm"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+     <radialGradient id="lil"><stop offset="0" stop-color="#d3b4ff" stop-opacity=".65"/><stop offset="1" stop-color="#d3b4ff" stop-opacity="0"/></radialGradient>
+     <linearGradient id="club" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f3a"/><stop offset=".6" stop-color="#5a1d6e"/><stop offset="1" stop-color="#8a2f6a"/></linearGradient>
+     <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6bff"/><stop offset="1" stop-color="#4a1660"/></linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc6cf"/><stop offset="1" stop-color="#2a4650"/></linearGradient>
+     <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b4ff" stop-opacity=".5"/><stop offset="1" stop-color="#d3b4ff" stop-opacity="0"/></linearGradient>
+     <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a52"/><stop offset="1" stop-color="#c9321f"/></linearGradient>
+     <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1e2"/><stop offset="1" stop-color="#e2d0bb"/></linearGradient>
+     <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#8d949a"/></linearGradient>
+     <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
+     <clipPath id="wins"><path d="M850 740V525A105 105 0 0 1 1060 525V740Z"/><path d="M1280 740V525A105 105 0 0 1 1490 525V740Z"/></clipPath>
+     <clipPath id="cbody"><path d="M14 205V110Q14 22 110 22H300Q404 22 404 120V205Z"/></clipPath>
+     <g id="wheel"><circle r="34" fill="#15151a"/><circle r="24" fill="none" stroke="#f1e6d6" stroke-width="5"/><circle r="15" fill="url(#chrome)"/><circle r="5" fill="#6d7378"/><g fill="#6d7378"><circle cy="-10" r="2.2"/><circle cx="8.7" cy="5" r="2.2"/><circle cx="-8.7" cy="5" r="2.2"/></g></g>
+    </defs>
+    <rect x="-600" y="-800" width="2800" height="1900" fill="url(#sky)"/>
+    <g id="stars" fill="#f6e7dd"></g>
+    <circle cx="770" cy="50" r="34" fill="#f6ead4" opacity=".9"/><circle cx="785" cy="41" r="31" style="fill:var(--sky1)"/>
+    <ellipse id="haloSign" cx="1170" cy="150" rx="620" ry="330" fill="url(#halo)" opacity=".15"/>
+
+    <!-- bâtiment La Suite -->
+    <g id="building">
+     <rect x="800" y="230" width="760" height="560" style="fill:var(--bld)"/>
+     <g id="planks" style="stroke:var(--bld2)" stroke-width="2" opacity=".55"></g>
+     <rect x="784" y="212" width="792" height="26" rx="4" style="fill:var(--bld2)"/>
+     <rect x="800" y="238" width="760" height="4" fill="#e9b964" opacity=".7"/>
+     <rect x="800" y="748" width="760" height="42" style="fill:var(--bld3)"/>
+     <g style="fill:var(--bld2)"><rect x="800" y="242" width="26" height="506"/><rect x="1534" y="242" width="26" height="506"/></g>
+     <!-- fenêtres en arche : le club -->
+     <g clip-path="url(#wins)">
+      <rect x="830" y="400" width="700" height="360" fill="url(#club)"/>
+      <ellipse cx="955" cy="560" rx="170" ry="170" fill="url(#lil)"/><ellipse cx="1385" cy="560" rx="170" ry="170" fill="url(#lil)"/>
+      <g id="winBeams"></g>
+      <g id="winCrowd"></g>
+      <rect id="winDark" x="830" y="400" width="700" height="360" style="fill:var(--sky1)" opacity=".8"/>
+     </g>
+     <g fill="none" style="stroke:var(--bld2)" stroke-width="12"><path d="M850 740V525A105 105 0 0 1 1060 525V740Z"/><path d="M1280 740V525A105 105 0 0 1 1490 525V740Z"/></g>
+     <g fill="none" stroke="#e9b964" stroke-width="2" opacity=".8"><path d="M858 740V525A97 97 0 0 1 1052 525V740"/><path d="M1288 740V525A97 97 0 0 1 1482 525V740"/></g>
+     <g style="stroke:var(--bld2)" stroke-width="5"><path d="M955 422V740M850 525H1060M1385 422V740M1280 525H1490"/></g>
+     <g id="boxes"></g>
+     <!-- porte à double battant -->
+     <path d="M1096 790V560A74 74 0 0 1 1244 560V790Z" style="fill:var(--bld2)"/>
+     <path d="M1110 790V562A60 60 0 0 1 1230 562V790Z" fill="url(#doorGlow)"/>
+     <g opacity=".85"><circle cx="1170" cy="560" r="9" fill="#f3e9ff"/><path d="M1170 569L1138 790M1170 569L1202 790" stroke="#d3b4ff" stroke-width="3" opacity=".5"/></g>
+     <g id="doorL"><path d="M1110 790V562A60 60 0 0 1 1170 502V790Z" style="fill:var(--bld3)"/><path d="M1122 770V568A48 48 0 0 1 1160 520V770Z" fill="none" stroke="#e9b964" stroke-width="2" opacity=".7"/><rect x="1158" y="650" width="5" height="46" rx="2.5" fill="#e9b964"/></g>
+     <g id="doorR"><path d="M1230 790V562A60 60 0 0 0 1170 502V790Z" style="fill:var(--bld3)"/><path d="M1218 770V568A48 48 0 0 0 1180 520V770Z" fill="none" stroke="#e9b964" stroke-width="2" opacity=".7"/><rect x="1177" y="650" width="5" height="46" rx="2.5" fill="#e9b964"/></g>
+     <rect x="1086" y="782" width="168" height="10" rx="3" style="fill:var(--bld2)"/>
+     <!-- appliques et arbustes -->
+     <g id="sconces"></g>
+     <g id="pots"></g>
+     <!-- enseigne néon sur le toit -->
+     <g style="stroke:var(--bld2)" stroke-width="8" stroke-linecap="round"><path d="M960 214V190M1380 214V190M1060 214V190M1280 214V190"/></g>
+     <rect x="884" y="36" width="572" height="160" rx="22" fill="#0b0508" style="stroke:var(--bld2)" stroke-width="6"/>
+     <g id="neon"></g>
+     <g id="roofBulbs"></g>
+    </g>
+
+    <!-- guirlande -->
+    <path d="M-300 420Q260 570 800 400" fill="none" stroke="#5b4a3a" stroke-width="2"/>
+    <g id="bulbs"></g>
+    <!-- sol -->
+    <rect x="-600" y="790" width="2800" height="320" style="fill:var(--ground)"/>
+    <g id="cobbles" stroke="#fff" opacity=".05" stroke-width="2"></g>
+    <ellipse id="glowGround" cx="1170" cy="840" rx="420" ry="46" fill="url(#halo)" opacity="0"/>
+    <path id="spill" d="M1110 790H1230L1340 900H1000Z" fill="url(#spill)" opacity="0"/>
+
+    <!-- l'attelage : la caravane (0 à 420) puis la voiture (470 à 800), roues posées en y=250 -->
+    <g id="rig" transform="translate(-900 577)">
+     <ellipse cx="400" cy="252" rx="420" ry="12" fill="#000" opacity=".5"/>
+     <!-- caravane -->
+     <g>
+      <path d="M404 186H468" stroke="#8d949a" stroke-width="7" stroke-linecap="round"/><circle cx="470" cy="186" r="6" fill="#c9ced2"/>
+      <path d="M432 190V236" stroke="#6d7378" stroke-width="5"/><circle cx="432" cy="241" r="9" fill="#15151a"/>
+      <path d="M14 205V110Q14 22 110 22H300Q404 22 404 120V205Z" fill="url(#cream)"/>
+      <g clip-path="url(#cbody)"><rect x="0" y="140" width="420" height="70" fill="url(#carBody)"/><rect x="0" y="132" width="420" height="5" fill="#e9b964"/><path d="M330 22H420V210H372Z" fill="#000" opacity=".06"/><path d="M14 60Q60 26 140 24H110Q14 22 14 110Z" fill="#fff" opacity=".5"/></g>
+      <rect x="150" y="12" width="46" height="12" rx="4" fill="#d9c8b4"/>
+      <!-- fenêtre et petit store -->
+      <rect x="40" y="58" width="92" height="60" rx="14" fill="#3a1638"/><rect x="40" y="58" width="92" height="60" rx="14" fill="url(#warm)"/>
+      <path d="M44 62Q62 84 44 114ZM128 62Q110 84 128 114Z" fill="#ff8a6b" opacity=".9"/>
+      <rect x="40" y="58" width="92" height="60" rx="14" fill="none" stroke="#bfae99" stroke-width="4"/>
+      <path d="M30 58H142L150 38H22Z" fill="#d3b4ff"/><path d="M30 58L36 38H52L48 58ZM66 58L70 38H86L84 58ZM102 58L104 38H120L120 58Z" fill="#fbf1e2"/>
+      <text x="216" y="110" text-anchor="middle" font-family="Pacifico,'Brush Script MT',cursive" font-size="33" fill="#c9321f" textLength="150" lengthAdjust="spacingAndGlyphs">La Caravane</text>
+      <path d="M150 122Q216 132 284 120" fill="none" stroke="#c9321f" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- porte -->
+      <rect x="306" y="44" width="68" height="162" rx="12" fill="#2a0f2e"/><rect x="306" y="44" width="68" height="162" rx="12" fill="url(#lil)"/>
+      <g id="cDoor"><rect x="306" y="44" width="68" height="162" rx="12" fill="#f4e7d5" stroke="#bfae99" stroke-width="3"/><circle cx="340" cy="86" r="17" fill="url(#glass)" stroke="#bfae99" stroke-width="3"/><rect x="314" y="128" width="5" height="24" rx="2.5" fill="#8d949a"/></g>
+      <rect x="298" y="206" width="84" height="8" rx="3" fill="#8d949a"/>
+      <rect x="10" y="150" width="8" height="18" rx="3" fill="#ff3b2a"/>
+      <path d="M150 205A50 50 0 0 1 250 205Z" fill="#1c1016"/>
+      <use href="#wheel" id="cw" x="200" y="216"/>
+     </g>
+     <!-- voiture -->
+     <g transform="translate(470 50)">
+      <path id="beam" d="M318 112L760 60V200L318 128Z" fill="url(#beamG)" opacity="0"/>
+      <path d="M8 162V118Q10 98 40 96H250Q300 98 318 120L324 150Q325 162 314 162Z" fill="url(#carBody)"/>
+      <path d="M50 97Q72 40 132 36H190Q232 40 264 97Z" fill="url(#cream)"/>
+      <path d="M70 92Q86 54 130 49H150V92Z" fill="url(#glass)"/><path d="M160 49H188Q220 54 242 92H160Z" fill="url(#glass)"/>
+      <circle cx="196" cy="74" r="11" fill="#2a1a22"/><path d="M180 92Q184 82 196 82Q208 82 212 92Z" fill="#2a1a22"/>
+      <circle cx="118" cy="76" r="10" fill="#2a1a22"/><path d="M104 92Q108 84 118 84Q128 84 132 92Z" fill="#2a1a22"/>
+      <path d="M12 118Q60 104 250 104Q296 106 316 122" fill="none" stroke="#ffb09f" stroke-width="3" opacity=".7"/>
+      <path d="M155 100V158" stroke="#a82716" stroke-width="2"/><rect x="164" y="112" width="18" height="5" rx="2.5" fill="url(#chrome)"/>
+      <rect x="-4" y="142" width="16" height="10" rx="5" fill="url(#chrome)"/><rect x="314" y="142" width="18" height="10" rx="5" fill="url(#chrome)"/>
+      <circle cx="314" cy="120" r="9" fill="#fff3c9" stroke="url(#chrome)" stroke-width="3"/><rect x="6" y="114" width="7" height="14" rx="3" fill="#ff3b2a"/>
+      <path d="M36 162A42 42 0 0 1 120 162ZM216 162A42 42 0 0 1 300 162Z" fill="#1c1016"/>
+      <use href="#wheel" id="c1" x="78" y="166"/><use href="#wheel" id="c2" x="258" y="166"/>
+     </g>
+    </g>
+    <g id="people"></g>
+   </svg>
+  </div>
+
+  <!-- Dedans : le bar, le DJ, la carte -->
+  <div class="layer" id="inside">
+   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#190a22"/><stop offset="1" stop-color="#3a1444"/></linearGradient>
+     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1436"/><stop offset="1" stop-color="#12060f"/></linearGradient>
+     <linearGradient id="beamL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b4ff" stop-opacity=".6"/><stop offset="1" stop-color="#d3b4ff" stop-opacity="0"/></linearGradient>
+     <linearGradient id="beamR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d3a" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d3a" stop-opacity="0"/></linearGradient>
+     <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1626"/><stop offset=".5" stop-color="#b3273a"/><stop offset="1" stop-color="#6a1020"/></linearGradient>
+     <linearGradient id="marble" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeedd"/><stop offset="1" stop-color="#d9b98f"/></linearGradient>
+     <linearGradient id="shelfGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb060" stop-opacity=".0"/><stop offset="1" stop-color="#ffb060" stop-opacity=".55"/></linearGradient>
+     <radialGradient id="ballG" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8f7fb0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#wall)"/>
+    <g id="panels" stroke="#4a1d58" stroke-width="3" fill="none"></g>
+    <!-- arche néon et cabine DJ -->
+    <path d="M1080 700V330A200 200 0 0 1 1480 330V700Z" fill="#2a0c3c"/>
+    <g id="arch"></g>
+    <g id="inBeams"></g>
+    <g id="djFig"></g>
+    <rect x="1130" y="560" width="300" height="150" rx="12" fill="#1a0a24" stroke="#d3b4ff" stroke-width="3"/>
+    <rect x="1118" y="548" width="324" height="18" rx="6" fill="#2d1638"/>
+    <g><circle cx="1200" cy="548" r="34" fill="#0d0710" stroke="#d3b4ff" stroke-width="2"/><circle cx="1200" cy="548" r="10" fill="#ff4d3a"/><circle cx="1360" cy="548" r="34" fill="#0d0710" stroke="#d3b4ff" stroke-width="2"/><circle cx="1360" cy="548" r="10" fill="#ff4d3a"/></g>
+    <g id="eq"></g>
+    <!-- étagères du bar -->
+    <g id="shelves"></g>
+    <g id="barFig"></g>
+    <!-- boule à facettes -->
+    <path d="M800 0V70" stroke="#777" stroke-width="3"/>
+    <g id="ball"></g>
+    <g id="lamps"></g>
+    <!-- rideaux -->
+    <path d="M0 0H90Q70 300 110 620Q60 700 0 720Z" fill="url(#velvet)"/><path d="M1600 0H1510Q1530 300 1490 620Q1540 700 1600 720Z" fill="url(#velvet)"/>
+    <!-- sol et piste -->
+    <rect y="700" width="1600" height="200" fill="url(#floor)"/>
+    <ellipse cx="1000" cy="770" rx="420" ry="50" fill="#d3b4ff" opacity=".12"/>
+    <g id="inCrowd"></g>
+    <!-- comptoir -->
+    <rect x="0" y="640" width="760" height="18" rx="6" fill="url(#marble)"/>
+    <rect x="0" y="658" width="748" height="242" fill="url(#velvet)"/>
+    <g id="tufts" stroke="#5a0e1c" stroke-width="4"></g>
+    <rect x="0" y="672" width="748" height="5" fill="#e9b964"/>
+    <g id="glasses"></g>
+    <g id="stools"></g>
+   </svg>
+   <div class="board" id="board">
+    <h2>Au bar ce soir</h2>
+    <p class="sub">Cocktails signature · carte d'exemple, prix à confirmer</p>
+    <div id="boardItems"></div>
+    <div class="foot"><span>Et toute la cuisine plus bas.</span><a href="#carte">Voir la carte complète ↓</a></div>
+   </div>
+  </div>
+
+  <div class="copy gut" id="copy"><div class="in"><div class="box">
+   <h1>La Suite</h1>
+   <p>La soirée commence à La Caravane. Elle continue juste derrière : cocktails, cuisine et DJ jusque tard.</p>
+   <div class="row"><a class="btn" href="#resa">Réserver une table</a><a class="btn ghost" href="#agenda">Les soirées</a></div>
+  </div></div></div>
+  <p class="cue" id="cue">Faites défiler pour entrer<span>↓</span></p>
+  <button id="skip" type="button">Passer l'intro</button>
+ </div>
+</header>
+
+<section class="band gut concept" id="concept"><div class="in">
+  <div>
+    <h2>Même équipe, même son, plus de place.</h2>
+    <p>Vous connaissez La Caravane : ses cocktails, ses DJ, son ambiance. La Suite, c'est l'étape d'après, installée juste derrière. Une vraie salle, un vrai bar, une cuisine et une cabine DJ pour faire durer la soirée.</p>
+    <p>On vient pour un verre au comptoir de la caravane, on passe derrière pour dîner, et on reste pour danser.</p>
+  </div>
+  <div class="night" aria-label="Le déroulé d'une soirée">
+    <div><b>Apéro à La Caravane</b><span>Premiers cocktails dehors, au son des platines.</span></div>
+    <div><b>On passe derrière</b><span>La Suite ouvre ses portes : tables, assiettes à partager, carte complète.</span></div>
+    <div class="on"><b>La soirée monte</b><span>Le DJ prend le relais, le bar reste ouvert.</span></div>
+    <div><b>Dernier verre</b><span>Fermeture à <span class="ph">[heure]</span>.</span></div>
+  </div>
+</div></section>
+
+<section class="band gut carte" id="carte"><div class="in">
+  <div class="head"><h2>La carte</h2><p class="note">Carte d'exemple : noms et prix à remplacer par la vraie carte.</p></div>
+  <div class="menu">
+    <div><h3>Cocktails signature</h3><div id="cocktails"></div></div>
+    <div><h3>À partager</h3><div id="food"></div></div>
+  </div>
+</div></section>
+
+<section class="band gut agenda" id="agenda"><div class="in">
+  <div class="head"><h2>Les soirées</h2><p style="color:var(--mute)">Programme type de la semaine, line-up annoncé sur <span class="ph">[Instagram]</span>.</p></div>
+  <div class="dj" id="dj"></div>
+</div></section>
+
+<section class="band gut infos" id="infos"><div class="in">
+  <div><h3>Où</h3><p><span class="ph">[Adresse]</span><br><span class="ph">[Code postal, ville]</span></p><p style="margin-top:10px;color:var(--mute)">Juste derrière La Caravane. Suivez la guirlande.</p></div>
+  <div><h3>Horaires</h3><dl id="hours"></dl></div>
+  <div><h3>Bon à savoir</h3><p style="color:var(--mute)">Réservation conseillée le week-end. Groupes et privatisations sur demande. Accès : <span class="ph">[parking, transports]</span>.</p></div>
+</div></section>
+
+<section class="band gut resa" id="resa"><div class="in">
+  <div>
+    <h2>Réserver une table</h2>
+    <p class="lead">Pour un dîner, un anniversaire ou une soirée entre amis. On vous confirme par téléphone ou par message.</p>
+    <p style="margin-top:18px">Téléphone : <span class="ph">[numéro]</span><br>E-mail : <span class="ph">[adresse e-mail]</span></p>
+    <div class="soc"><a href="#resa">Instagram <span class="ph">[@compte]</span></a><a href="#resa">TikTok <span class="ph">[@compte]</span></a><a href="#resa">Facebook</a></div>
+  </div>
+  <form id="f" novalidate>
+    <label>Nom<input id="nom" required autocomplete="name"></label>
+    <label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label>
+    <label>Date<input id="date" type="date" required></label>
+    <label>Heure<select id="heure"><option>19h00</option><option>19h30</option><option selected>20h00</option><option>20h30</option><option>21h00</option><option>21h30</option><option>22h00</option></select></label>
+    <label>Personnes<select id="pers"></select></label>
+    <label>Occasion<select id="occ"><option>Dîner</option><option>Anniversaire</option><option>Afterwork</option><option>Privatisation</option></select></label>
+    <label class="full">Message<textarea id="msg" placeholder="Allergies, demande particulière…"></textarea></label>
+    <button class="btn" type="submit">Envoyer la demande</button>
+    <p id="ok" hidden></p>
+  </form>
+</div></section>
+
+<footer class="band gut"><div class="in">
+  <span>La Suite · par l'équipe de La Caravane · <button id="replay" type="button">Revoir l'intro</button></span>
+  <span>L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span>
+</div></footer>
+
+<div id="pal" aria-label="Essai de couleurs"><span>Couleur</span><button type="button" data-p="bordeaux" title="Bordeaux" style="background:#5a1626"></button><button type="button" data-p="vert" title="Vert bouteille" style="background:#12493c"></button><button type="button" data-p="nuit" title="Bleu nuit" style="background:#15305a"></button></div>
+<script>
+{
+const INTRO_MS=8400;
+const DOOR={x:1170,y:665};      // centre de la porte de La Suite, là où le défilement « entre »
+const RIG_END=10,RIG_S=1;     // position finale et échelle de l'attelage voiture + caravane
+
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+
+/* --- contenu --- */
+const cocktails=[["La Caravane","Rhum ambré, ananas rôti, citron vert, épices","11 €"],["After","Gin, concombre, sureau, tonic","10 €"],["Platine","Vodka, fruit de la passion, vanille, bulles","11 €"],["Dernier Verre","Bourbon, bitter, sirop d'érable, zeste d'orange","12 €"],["Suite Douce (sans alcool)","Hibiscus, gingembre, citron, eau pétillante","7 €"]];
+const food=[["Planche du DJ","Charcuterie, fromages affinés, pickles maison","18 €"],["Tacos de la nuit","Effiloché de porc, salsa verde, oignons rouges","12 €"],["Burrata","Tomates anciennes, huile de basilic, focaccia","13 €"],["Frites maison","Sel fumé, mayo au piment doux","6 €"],["Churros","Chocolat chaud à tremper","7 €"]];
+const row=([n,d,p])=>`<div class="item"><b>${n}</b><em>${p}</em><i>${d}</i></div>`;
+$("#cocktails").innerHTML=cocktails.map(row).join("");
+$("#boardItems").innerHTML=cocktails.map(row).join("");
+$("#food").innerHTML=food.map(row).join("");
+const dj=[["Jeudi","19h – 1h","Apéro vinyle","Soul, funk et disco en vinyle pour lancer le week-end."],["Vendredi","20h – 2h","DJ résident","House et disco, la cabine s'allume après le dîner."],["Samedi","20h – 2h","Guest DJ","Un invité chaque semaine, annoncé sur nos réseaux."],["Dimanche","17h – 23h","Sunset","Set chill, cocktails et assiettes jusqu'au coucher du soleil."]];
+$("#dj").innerHTML=dj.map(([d,h,t,p])=>`<article><span class="day">${d}</span><span class="hr">${h}</span><h3>${t}</h3><p>${p}</p></article>`).join("");
+$("#hours").innerHTML=["Lun – Mer","Jeu","Ven – Sam","Dim"].map(d=>`<dt>${d}</dt><dd><span class="ph">[à définir]</span></dd>`).join("");
+$("#pers").innerHTML=Array.from({length:12},(_,i)=>`<option${i==3?" selected":""}>${i+1}${i==11?"+":""}</option>`).join("");
+
+/* --- personnages : silhouette élancée, tenue, coiffure --- */
+const SKIN=["#f1c7a4","#d9a07a","#a86b4a","#7a4a30","#f6d7bd"],HAIR=["#1a1014","#3a2218","#6b3a1e","#c9953a","#0d0a12"];
+const HAIRS=[
+ "M-11 -172Q-12 -187 0 -187Q12 -187 11 -172Q6 -179 0 -179Q-6 -179 -11 -172Z",
+ "M-12 -168Q-14 -188 0 -188Q14 -188 12 -168L14 -150H7L8 -172Q0 -180 -8 -172L-7 -150H-14Z",
+ "M-11 -172Q-12 -187 0 -187Q12 -187 11 -172Q6 -179 0 -179Q-6 -179 -11 -172ZM-6 -190A6.5 6.5 0 1 0 7 -190A6.5 6.5 0 1 0 -6 -190Z",
+ "M-17 -176A17 17 0 1 0 17 -176A17 17 0 1 0 -17 -176Z",
+ "M-11 -172Q-12 -187 0 -187Q12 -187 11 -172Q6 -179 0 -179Q-6 -179 -11 -172ZM8 -182Q24 -178 19 -156Q15 -166 9 -170Z"];
+function fig(parent,o){
+ const g=mk("g",{},parent),S=o.sil,sk=S||o.skin,hr=S||o.hair,top=S||o.top,bot=S||o.bottom,sh=S||"#150c10",fr=o.front?1:0;
+ const leg=x=>{const w=mk("g",{transform:`translate(${x} 0)`},g),l=mk("g",{},w);mk("path",{d:"M-7 -92H7L4.5 -6H-4.5Z",fill:o.dress?sk:bot},l);mk("path",{d:fr?"M-6 -6H6Q8 -2 6 0H-6Q-8 -2 -6 -6Z":"M-5 -6H7Q13 -5 13 0H-5Z",fill:sh},l);return l};
+ const lb=leg(-6*fr),lf=leg(6*fr);
+ if(o.dress)mk("path",{d:"M-15 -106H15L27 -48Q0 -40 -27 -48Z",fill:top},g);
+ const arm=(x,ang,dark)=>{const w=mk("g",{transform:`translate(${x} 0) rotate(${ang} 0 -148)`},g),a=mk("g",{},w);mk("path",{d:"M-4.6 -151H4.6L3.2 -100H-3.2Z",fill:o.bare?sk:top,opacity:dark&&!S?.82:1},a);mk("circle",{cx:0,cy:-96.5,r:4.2,fill:sk},a);return a};
+ const ab=arm(-13*fr,o.armL||0,true);
+ if(o.style==3||o.style==1)mk("path",{d:HAIRS[o.style],fill:hr},g);
+ mk("path",{d:o.dress?"M-14 -153Q0 -159 14 -153L12 -102H-12Z":"M-15 -153Q0 -159 15 -153L13 -96H-13Z",fill:top},g);
+ if(o.jacket&&!S)mk("path",{d:"M-3 -155L0 -120L3 -155Z",fill:"#fbf1e2"},g);
+ const af=arm(13*fr,o.armR||0,false);
+ mk("rect",{x:-3.5,y:-163,width:7,height:12,fill:sk},g);
+ mk("ellipse",{cx:0,cy:-172,rx:10,ry:12,fill:sk},g);
+ if(o.style!=3)mk("path",{d:HAIRS[o.style],fill:hr},g);
+ if(o.phones)mk("path",{d:"M-11 -172Q-11 -190 0 -190Q11 -190 11 -172",fill:"none",stroke:"#ff4d3a","stroke-width":4,"stroke-linecap":"round"},g);
+ return{g,lb,lf,ab,af}}
+const look=(extra={})=>{const dress=rnd()>.5;return Object.assign({skin:pick(SKIN),hair:pick(HAIR),style:Math.floor(rnd()*5),dress,bare:dress&&rnd()>.3,jacket:!dress&&rnd()>.5,
+ top:pick(dress?["#ff4d3a","#d3b4ff","#e9b964","#f6e7dd","#ff8fa3"]:["#2a2140","#f6e7dd","#7a1626","#1f3a4a","#e9b964"]),bottom:pick(["#17121c","#2a2140","#3a2a22","#e8dccb"])},extra)};
+/* danseur : bras levés qui ondulent, corps qui balance */
+function dancer(parent,x,y,s,o){const P=mk("g",{transform:`translate(${x} ${y}) scale(${s})`},parent);
+ const up=()=>rnd()>.45?(150+rnd()*40)*(rnd()>.5?1:-1):(rnd()*50-25);
+ const f=fig(P,Object.assign({front:true,armL:up(),armR:up()},o));
+ f.g.setAttribute("class","sway");f.g.style.animationDelay=(-rnd()*2).toFixed(2)+"s";f.g.style.animationDuration=(.9+rnd()*.5).toFixed(2)+"s";
+ [f.ab,f.af].forEach(a=>{a.setAttribute("class","wave");a.style.animationDelay=(-rnd()*2).toFixed(2)+"s"});return f}
+
+/* --- décor dehors --- */
+for(let i=0;i<140;i++)mk("circle",{cx:rnd()*2600-500,cy:-720+rnd()*900,r:rnd()*1.7+.4,opacity:.25+rnd()*.65},$("#stars"));
+for(let y=276;y<748;y+=34)mk("path",{d:`M826 ${y}H1534`},$("#planks"));
+for(let i=0;i<=18;i++){const t=i/18,x=(1-t)**2*-300+2*(1-t)*t*260+t*t*800,y=(1-t)**2*420+2*(1-t)*t*570+t*t*400;mk("circle",{cx:x,cy:y+8,r:7,fill:i%3?"#ffd9a8":"#ff4d3a"},$("#bulbs"));mk("circle",{cx:x,cy:y+8,r:16,fill:"url(#warm)",opacity:.5},$("#bulbs"))}
+for(let x=818;x<1550;x+=36)mk("circle",{cx:x,cy:248,r:4,fill:"#ffe2b0"},$("#roofBulbs"));
+[815,845,878].forEach(y=>mk("path",{d:`M-600 ${y}H2200`},$("#cobbles")));
+[[846,1064],[1276,1494]].forEach(([a,b])=>{const g=$("#boxes");for(let x=a+10;x<b-6;x+=13)mk("circle",{cx:x+rnd()*4,cy:738-rnd()*10,r:7+rnd()*4,fill:pick(["#d3b4ff","#b98cf0","#ff8fa3","#5f8f6a","#4f7a5a"])},g);mk("rect",{x:a,y:740,width:b-a,height:20,rx:4,style:"fill:var(--bld3)"},g);mk("rect",{x:a,y:740,width:b-a,height:3,fill:"#e9b964",opacity:.6},g)});
+[1078,1262].forEach(x=>{const g=$("#sconces");mk("circle",{cx:x,cy:612,r:52,fill:"url(#warm)"},g);mk("path",{d:`M${x} 590V600`,stroke:"#e9b964","stroke-width":3},g);mk("rect",{x:x-7,y:600,width:14,height:26,rx:5,fill:"#fff1cf",stroke:"#e9b964","stroke-width":2},g)});
+[1068,1272].forEach(x=>{const g=$("#pots");mk("path",{d:`M${x} 730V690`,stroke:"#5a3a22","stroke-width":4},g);mk("circle",{cx:x,cy:672,r:24,fill:"#3f6b4f"},g);mk("circle",{cx:x-7,cy:664,r:13,fill:"#5f8f6a"},g);mk("circle",{cx:x,cy:640,r:15,fill:"#3f6b4f"},g);mk("circle",{cx:x-4,cy:636,r:8,fill:"#5f8f6a"},g);mk("path",{d:`M${x-17} 728H${x+17}L${x+12} 790H${x-12}Z`,fill:"#c98a5a"},g);mk("rect",{x:x-19,y:724,width:38,height:8,rx:3,fill:"#dba06e"},g)});
+/* néon : plusieurs traits superposés pour le halo, cœur clair */
+function neon(g,draw){[[30,.08],[18,.16],[9,.4]].forEach(([w,o])=>draw({fill:"none",stroke:"#ff3b2a","stroke-width":w,opacity:o,"stroke-linejoin":"round","stroke-linecap":"round"}));draw({fill:"#fff0ea",stroke:"#ff6a52","stroke-width":2})}
+const nG=$("#neon");
+neon(nG,a=>{const t=mk("text",Object.assign({x:1170,y:146,"text-anchor":"middle","font-family":"Pacifico,'Brush Script MT',cursive","font-size":104,textLength:430,lengthAdjust:"spacingAndGlyphs"},a),nG);t.textContent="La Suite"});
+(function(){const d="M990 172Q1170 196 1352 166";[[22,.1],[12,.25],[6,.6]].forEach(([w,o])=>mk("path",{d,fill:"none",stroke:"#ff3b2a","stroke-width":w,opacity:o,"stroke-linecap":"round"},nG));mk("path",{d,fill:"none",stroke:"#fff0ea","stroke-width":3,"stroke-linecap":"round"},nG)})();
+/* le club vu par les fenêtres */
+[[900,"#ff4d3a"],[1010,"#d3b4ff"],[1330,"#d3b4ff"],[1440,"#ff4d3a"]].forEach(([x,c],i)=>mk("polygon",{points:`${x},415 ${x-46},760 ${x+46},760`,fill:c,opacity:.3,class:"beam",style:`animation-delay:${-i*.8}s`},$("#winBeams")));
+[[866,5],[1296,5]].forEach(([x0,n])=>{for(let i=0;i<n;i++)dancer($("#winCrowd"),x0+14+i*40+rnd()*8,738,.5,look({sil:"#2a1038"})).g.parentNode.setAttribute("opacity",.8);
+ for(let i=0;i<n;i++)dancer($("#winCrowd"),x0+i*44+rnd()*10,752,.66,look({sil:"#12060f"}))});
+
+/* les gens qui descendent de La Caravane */
+const WALK=[{skin:SKIN[0],hair:HAIR[0],style:1,dress:true,bare:true,top:"#ff4d3a"},{skin:SKIN[2],hair:HAIR[4],style:0,jacket:true,top:"#2a2140",bottom:"#17121c"},{skin:SKIN[3],hair:HAIR[0],style:3,dress:true,bare:true,top:"#e9b964"},{skin:SKIN[4],hair:HAIR[3],style:4,top:"#f6e7dd",bottom:"#2a2140"},{skin:SKIN[1],hair:HAIR[1],style:2,dress:true,top:"#d3b4ff"},{skin:SKIN[0],hair:HAIR[2],style:0,jacket:true,top:"#7a1626",bottom:"#e8dccb"}];
+const walkers=WALK.map(o=>{const P=mk("g",{opacity:0},$("#people"));return Object.assign(fig(P,o),{P})});
+
+/* --- décor dedans --- */
+[[770,250,250,360]].forEach(([x,y,w,h])=>{mk("rect",{x,y,width:w,height:h,rx:8},$("#panels"));mk("rect",{x:x+16,y:y+16,width:w-32,height:h-32,rx:4},$("#panels"))});
+(function(){const g=$("#arch"),d="M1100 700V330A180 180 0 0 1 1460 330V700";[[26,.1],[14,.25],[6,.7]].forEach(([w,o])=>mk("path",{d,fill:"none",stroke:"#b98cf0","stroke-width":w,opacity:o},g));mk("path",{d,fill:"none",stroke:"#f3e9ff","stroke-width":2.5},g)})();
+[[1180,"url(#beamR)"],[1280,"url(#beamL)"],[1380,"url(#beamR)"],[700,"url(#beamL)"],[900,"url(#beamR)"]].forEach(([x,f],i)=>mk("polygon",{points:`${x},0 ${x-120},780 ${x+120},780`,fill:f,class:"beam",style:`animation-delay:${-i*.9}s`},$("#inBeams")));
+dancer($("#djFig"),1280,715,1.5,{skin:SKIN[1],hair:HAIR[0],style:0,top:"#17121c",bottom:"#17121c",phones:true,armL:-20,armR:165});
+for(let i=0;i<11;i++){const h=18+rnd()*46;mk("rect",{x:1160+i*22,y:690-h,width:12,height:h,rx:3,fill:i%3?"#d3b4ff":"#ff4d3a",class:"eqb",style:`animation-delay:${-rnd()}s`},$("#eq"))}
+/* bar : niches éclairées et bouteilles */
+const BOT=["#ffb84a","#7fbf6a","#f1ece4","#ff6a4f","#b28cff","#d98f3d","#5fb7c9"];
+[[130,300],[330,300],[530,300]].forEach(([x,y])=>{const g=$("#shelves");mk("path",{d:`M${x} 620V${y}A85 85 0 0 1 ${x+170} ${y}V620Z`,fill:"#2a0f1c",stroke:"#e9b964","stroke-width":3},g);
+ [y+60,y+170,y+280].forEach(sy=>{mk("rect",{x:x+8,y:sy-70,width:154,height:70,fill:"url(#shelfGlow)"},g);mk("rect",{x:x+6,y:sy,width:158,height:7,rx:2,fill:"#e9b964"},g);
+  for(let bx=x+16;bx<x+150;bx+=20+rnd()*8){const h=34+rnd()*26,c=pick(BOT),w=12+rnd()*5;mk("rect",{x:bx,y:sy-h,width:w,height:h,rx:4,fill:c},g);mk("rect",{x:bx+w/2-2.5,y:sy-h-13,width:5,height:14,rx:2,fill:c},g);mk("rect",{x:bx+2,y:sy-h+5,width:2.5,height:h-12,rx:1,fill:"#fff",opacity:.45},g)}})});
+(function(){const f=dancer($("#barFig"),420,860,1.75,{skin:SKIN[2],hair:HAIR[0],style:0,top:"#f6e7dd",bottom:"#17121c",jacket:false,armL:-15,armR:150});mk("rect",{x:-6,y:-92,width:12,height:22,rx:4,fill:"#c9ced2"},f.af)})();
+(function(){const g=$("#ball");mk("circle",{cx:800,cy:112,r:42,fill:"url(#ballG)"},g);for(let i=-2;i<=2;i++){mk("ellipse",{cx:800,cy:112,rx:42,ry:Math.abs(i)*14+2,fill:"none",stroke:"#6d5c8c","stroke-width":1.2,opacity:.7},g);mk("ellipse",{cx:800,cy:112,rx:Math.abs(i)*14+2,ry:42,fill:"none",stroke:"#6d5c8c","stroke-width":1.2,opacity:.7},g)}
+ for(let i=0;i<14;i++){const a=rnd()*6.28,r=70+rnd()*260,x=800+Math.cos(a)*r,y=150+Math.abs(Math.sin(a))*r*.8;mk("path",{d:`M${x} ${y-7}L${x+2} ${y-2}L${x+7} ${y}L${x+2} ${y+2}L${x} ${y+7}L${x-2} ${y+2}L${x-7} ${y}L${x-2} ${y-2}Z`,fill:"#fff",class:"tw",style:`animation-delay:${-rnd()*2}s`},g)}})();
+[230,430,630].forEach(x=>{const g=$("#lamps");mk("path",{d:`M${x} 0V150`,stroke:"#e9b964","stroke-width":2},g);mk("circle",{cx:x,cy:182,r:70,fill:"url(#warm)",opacity:.6},g);mk("circle",{cx:x,cy:182,r:30,fill:"#fff1cf"},g);mk("rect",{x:x-9,y:148,width:18,height:8,rx:3,fill:"#e9b964"},g)});
+[[880,790,1.35],[960,820,1.5],[1040,795,1.35],[1110,830,1.5],[1500,820,1.4],[820,835,1.5]].forEach(([x,y,s])=>dancer($("#inCrowd"),x,y,s,look()));
+for(let x=40;x<748;x+=64)mk("path",{d:`M${x} 680V900`},$("#tufts"));
+[[500,"#ffb84a"],[570,"#ff6a4f"],[640,"#d3b4ff"]].forEach(([x,c])=>{const g=$("#glasses");mk("path",{d:`M${x-16} 596H${x+16}L${x} 620Z`,fill:c},g);mk("path",{d:`M${x-18} 592H${x+18}L${x} 622V638M${x-10} 640H${x+10}`,fill:"none",stroke:"#fff","stroke-width":2,opacity:.85},g)});
+[[1290,800],[1470,850]].forEach(([x,y])=>{const g=$("#stools");mk("rect",{x:x-5,y,width:10,height:120,fill:"#e9b964"},g);mk("ellipse",{cx:x,cy:y,rx:80,ry:14,fill:"url(#marble)"},g);mk("circle",{cx:x,cy:y-40,r:46,fill:"url(#warm)",opacity:.7},g);mk("path",{d:`M${x-14} ${y-30}H${x+14}L${x+8} ${y-52}H${x-8}Z`,fill:"#fff1cf"},g);mk("rect",{x:x-2,y:y-30,width:4,height:24,fill:"#e9b964"},g)});
+[150,330,510,690].forEach(x=>{const g=$("#stools");mk("rect",{x:x-7,y:790,width:14,height:120,fill:"#e9b964"},g);mk("rect",{x:x-46,y:760,width:92,height:34,rx:16,fill:"#c0283c"},g);mk("rect",{x:x-46,y:786,width:92,height:8,rx:4,fill:"#e9b964"},g)});
+
+/* --- moteur d'animation --- */
+const world=$("#world"),stage=$("#stage"),entry=$("#entry"),outside=$("#outside"),inside=$("#inside"),board=$("#board"),copy=$("#copy"),cue=$("#cue"),skip=$("#skip"),nav=$("#nav");
+const rig=$("#rig"),cw=$("#cw"),c1=$("#c1"),c2=$("#c2"),cDoor=$("#cDoor"),doorL=$("#doorL"),doorR=$("#doorR"),beam=$("#beam"),winDark=$("#winDark"),haloSign=$("#haloSign"),spill=$("#spill"),glowGround=$("#glowGround");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+const out3=x=>1-(1-x)**3,io=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const DOOR_X=RIG_END+339*RIG_S;
+let baseW=1600,baseH=1100,introT=reduce?INTRO_MS:0,start=null,scrollP=0;
+
+/* cadrage : sur téléphone on prend plus de ciel pour voir toute l'enseigne */
+function frame(){const r=stage.clientWidth/stage.clientHeight,wh=r<.8?1400:1100;
+ if(r<1600/wh){baseH=wh;baseW=wh*r}else{baseW=1600;baseH=1600/r}}
+
+function render(){const t=introT,p=scrollP;
+ /* la voiture tracte la caravane puis se gare */
+ const dv=seg(t,0,3400),rx=lerp(-1000,RIG_END,out3(dv)),bounce=dv<1?Math.sin(t/55)*1.8:0;
+ rig.setAttribute("transform",`translate(${rx} ${790-250*RIG_S+bounce}) scale(${RIG_S})`);
+ const a=(rx+1000)/(34*RIG_S)*57.3;cw.setAttribute("transform",`rotate(${a} 200 216)`);c1.setAttribute("transform",`rotate(${a} 78 166)`);c2.setAttribute("transform",`rotate(${a} 258 166)`);
+ beam.setAttribute("opacity",(1-seg(t,3400,4000)).toFixed(3));
+ const od=io(seg(t,3500,4000));cDoor.setAttribute("transform",`translate(374 0) scale(${1-.9*od} 1) translate(-374 0)`);
+ const sd=io(seg(t,3700,4400));doorL.setAttribute("transform",`translate(1110 0) scale(${1-.86*sd} 1) translate(-1110 0)`);doorR.setAttribute("transform",`translate(1230 0) scale(${1-.86*sd} 1) translate(-1230 0)`);
+ spill.setAttribute("opacity",sd.toFixed(3));
+ /* les gens descendent et entrent */
+ let lead=DOOR_X;
+ walkers.forEach((w,i)=>{const s0=4000+i*380,k=seg(t,s0,s0+2300),x=lerp(DOOR_X,DOOR.x,k);
+  const op=t<s0?0:Math.min(seg(k,0,.06),1-seg(k,.93,1));w.P.setAttribute("opacity",op.toFixed(3));
+  const ph=k*34,y=790-Math.abs(Math.sin(ph))*3-(k<.05?(1-k/.05)*26:0);
+  w.P.setAttribute("transform",`translate(${x} ${y}) scale(${.86*(1-.12*seg(k,.86,1))})`);
+  const sw=Math.sin(ph)*24;w.lb.setAttribute("transform",`rotate(${sw} 0 -92)`);w.lf.setAttribute("transform",`rotate(${-sw} 0 -92)`);
+  w.ab.setAttribute("transform",`rotate(${-sw*.8} 0 -148)`);w.af.setAttribute("transform",`rotate(${sw*.8} 0 -148)`);
+  if(op>0)lead=Math.max(lead,x)});
+ /* le club et le néon s'allument */
+ const on=seg(t,5600,7000);winDark.setAttribute("opacity",(.8*(1-on)).toFixed(3));
+ const nOn=t<6000?.16:t<6700?(Math.sin(t/21)>0?1:.3):1;nG.setAttribute("opacity",nOn);haloSign.setAttribute("opacity",(nOn>.9?1:.15));glowGround.setAttribute("opacity",nOn>.9?.5:0);
+ /* caméra : suit l'attelage, puis les gens, puis zoome dans la porte au défilement */
+ const half=baseW/2,rest=cl(lerp(1170,840,cl((baseW-650)/850)),half,1600-half);
+ let cx=t<3400?rx+400*RIG_S:lerp(RIG_END+400*RIG_S,rest,io(seg(t,3600,6800)));
+ if(t<6800&&t>3600)cx=Math.max(cx,Math.min(lead,rest));
+ cx=cl(cx,half,1600-half);
+ const zp=reduce?0:seg(p,.1,.7),z=1+15*zp**2.4;
+ const cxz=lerp(cx,DOOR.x,io(zp)),cyz=lerp(900-baseH/2,DOOR.y,io(zp));
+ const vw=baseW/z,vh=baseH/z;world.setAttribute("viewBox",`${cxz-vw/2} ${cyz-vh/2} ${vw} ${vh}`);
+ /* passage dehors -> dedans, puis la carte */
+ const f=seg(p,.52,.7);outside.style.opacity=1-f;inside.style.opacity=f;inside.style.transform=`scale(${1.2-.2*f})`;
+ const m=seg(p,.76,.92);board.style.opacity=m;board.style.transform=`translate(-50%,${-46+(1-m)*8}%)`;board.style.pointerEvents=m>.5?"auto":"none";
+ const c=seg(t,7200,8000)*(1-seg(p,.02,.12));copy.style.opacity=c;copy.classList.toggle("on",c>.5);
+ cue.style.opacity=seg(t,7600,8200)*(1-seg(p,.02,.1));
+ skip.hidden=t>=INTRO_MS;
+ nav.classList.toggle("solid",scrollY>entry.offsetHeight-innerHeight-10);
+}
+function tick(ts){if(start===null)start=ts-introT;introT=Math.min(INTRO_MS,ts-start);render();if(introT<INTRO_MS)requestAnimationFrame(tick)}
+function onScroll(){const r=entry.getBoundingClientRect(),span=r.height-innerHeight;scrollP=cl(-r.top/span);
+ if(scrollP>.01&&introT<INTRO_MS){introT=INTRO_MS;start=-1e12}render()}
+skip.addEventListener("click",()=>{introT=INTRO_MS;start=-1e12;render()});
+$("#replay").addEventListener("click",()=>{scrollTo({top:0,behavior:"auto"});scrollP=0;introT=0;start=null;requestAnimationFrame(tick)});
+new ResizeObserver(()=>{frame();render()}).observe(stage);
+addEventListener("scroll",onScroll,{passive:true});
+frame();onScroll();
+if(introT<INTRO_MS)requestAnimationFrame(tick);
+
+/* --- essai de couleurs (à retirer une fois la couleur choisie) --- */
+const pals=document.querySelectorAll("#pal button");
+function setPal(n){document.documentElement.dataset.pal=n;pals.forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==n));try{localStorage.setItem("suite-pal",n)}catch(e){}}
+pals.forEach(b=>b.addEventListener("click",()=>setPal(b.dataset.p)));
+let saved="bordeaux";try{saved=localStorage.getItem("suite-pal")||saved}catch(e){}setPal(saved);
+
+/* --- formulaire (démo) --- */
+try{$("#date").min=new Date().toISOString().slice(0,10)}catch(e){}
+$("#f").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok"),nom=$("#nom").value.trim(),tel=$("#tel").value.trim(),date=$("#date").value;
+ if(!nom||!tel||!date){ok.textContent="Merci de remplir le nom, le téléphone et la date.";ok.hidden=false;return}
+ const j=new Date(date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ ok.textContent=`Demande prête : ${$("#pers").value} pers., ${j} à ${$("#heure").value}, au nom de ${nom}. (Démo : le formulaire n'est pas encore relié à un système de réservation.)`;ok.hidden=false});
+}
+</script>
+</body>
+</html>
