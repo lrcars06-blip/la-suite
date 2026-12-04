@@ -76,11 +76,10 @@ h2{font-size:clamp(30px,4.6vw,60px);margin-top:26px}
 .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
 .spark{position:absolute;left:var(--x);top:var(--y);width:var(--s,5px);height:var(--s,5px);border-radius:50%;background:var(--c,var(--neon));box-shadow:0 0 16px 3px var(--c,var(--neon));opacity:.5;animation:spark 3.4s ease-in-out var(--d,0s) infinite alternate}
 @keyframes spark{from{opacity:.08;transform:scale(.6)}to{opacity:.7;transform:scale(1)}}
-.band{width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;position:relative;z-index:2;background:rgba(10,8,20,.5)}
-.band div{display:flex;width:max-content;animation:slide 46s linear infinite}
-.band span{font-family:var(--caps);font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);padding:0 26px;white-space:nowrap}
-.band span::after{content:"✦";color:var(--neon);margin-left:52px;font-size:11px}
-@keyframes slide{to{transform:translateX(-50%)}}
+.cue{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:26px;font-family:var(--caps);font-size:11px;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--faint);transition:color .3s}
+.cue:hover{color:var(--cream)}
+.cue i{display:block;width:1px;height:46px;background:linear-gradient(var(--neon),transparent);animation:cue 2.6s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0);opacity:0}40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* Le lieu */
 .lieu .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:end}
@@ -113,6 +112,72 @@ h2{font-size:clamp(30px,4.6vw,60px);margin-top:26px}
 .item .price{font-family:var(--caps);font-size:17px;color:var(--gold);white-space:nowrap}
 .item .desc{color:var(--dim);font-size:15px;margin-top:2px}
 .note{margin-top:30px;font-size:13px;color:var(--faint);text-align:center}
+
+
+/* Le vote */
+.vote .top{text-align:center}
+.vote .top p{color:var(--dim);max-width:33em;margin:34px auto 0}
+.steps{display:flex;justify-content:center;gap:clamp(18px,4vw,54px);margin-top:34px;font-family:var(--caps);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);flex-wrap:wrap}
+.steps b{font-weight:400;color:var(--gold);margin-right:10px}
+.steps .on{color:var(--cream)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(40px,5vw,60px)}
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:44px clamp(20px,2.4vw,32px) 34px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);transition:border-color .4s,transform .4s,box-shadow .4s,opacity .4s}
+.pick:hover{transform:translateY(-5px);border-color:rgba(244,234,219,.3)}
+.pick svg{width:92px;height:92px;overflow:visible;transition:filter .5s}
+.pick svg *{fill:none;stroke:rgba(244,234,219,.5);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.pick .num{font-family:var(--caps);font-size:12px;letter-spacing:.3em;color:var(--gold);margin-top:26px}
+.pick .nm{font-family:var(--caps);font-size:clamp(19px,1.9vw,23px);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.pick .ds{color:var(--dim);font-size:15.5px;margin-top:10px;line-height:1.55;font-weight:300}
+.pick .go{margin-top:24px;font-family:var(--caps);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:6px;transition:color .3s,border-color .3s}
+.pick:hover .go{color:var(--cream)}
+.pick[aria-pressed="true"]{border-color:var(--neon);box-shadow:0 0 0 1px rgba(255,111,142,.35),0 26px 70px -30px rgba(255,46,99,.75),inset 0 0 40px rgba(255,46,99,.08);transform:translateY(-5px)}
+.pick[aria-pressed="true"] svg{filter:drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 18px rgba(255,46,99,.75))}
+.pick[aria-pressed="true"] svg *{stroke:var(--tube)}
+.pick[aria-pressed="true"] .go{color:var(--tube);border-color:var(--neon)}
+.picks.chosen .pick[aria-pressed="false"]{opacity:.5}
+.picks.locked .pick{pointer-events:none}
+.ballot{max-width:620px;margin:clamp(34px,4vw,50px) auto 0;text-align:center;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.ballot.open{grid-template-rows:1fr}
+.ballot>div{overflow:hidden}
+.ballot .your{font-family:var(--caps);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);padding-top:8px}
+.ballot .your b{font-weight:400;color:var(--tube);text-shadow:0 0 12px var(--neon)}
+.field{display:flex;gap:10px;margin-top:20px}
+.field input{flex:1;min-width:0;min-height:54px;padding:0 24px;border-radius:999px;border:1px solid rgba(244,234,219,.28);background:rgba(10,8,20,.6);color:var(--cream);font:inherit;font-size:16px;outline:0;transition:border-color .3s,box-shadow .3s}
+.field input::placeholder{color:var(--faint)}
+.field input:focus{border-color:var(--neon);box-shadow:0 0 18px rgba(255,46,99,.35)}
+.consent{display:flex;gap:12px;align-items:flex-start;text-align:left;margin-top:18px;font-size:14px;color:var(--dim);line-height:1.55;cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:2px;border:1px solid rgba(244,234,219,.4);border-radius:5px;background:transparent;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.consent input:checked{background:var(--neon);border-color:var(--neon)}
+.consent input:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--night);border-bottom:2px solid var(--night);transform:rotate(-45deg) translateY(-1px)}
+.consent input:focus-visible,.pick:focus-visible,.btn:focus-visible{outline:2px solid var(--tube);outline-offset:3px}
+.msg{min-height:1.6em;margin-top:14px;font-size:14.5px;color:var(--neon)}
+.thanks{display:none;max-width:560px;margin:clamp(34px,4vw,50px) auto 0;text-align:center}
+.thanks.show{display:block;animation:rise .8s ease}
+.thanks .neon{font-size:clamp(54px,7vw,84px);display:block;margin:0 0 6px}
+.thanks p{color:var(--dim)}
+.thanks p b{font-weight:400;color:var(--cream)}
+.linkbtn{margin-top:16px;font-size:14px;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:3px}
+.linkbtn:hover{color:var(--cream)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Accès habitués */
+.acces{text-align:center;background:radial-gradient(46% 50% at 50% 60%,rgba(120,60,200,.13),transparent 72%),var(--night-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.acces .sub{color:var(--dim);max-width:32em;margin:30px auto 0}
+.gate{max-width:520px;margin:34px auto 0}
+.gate .field input{text-align:center;font-family:var(--caps);letter-spacing:.32em;text-transform:uppercase}
+.gate .field input::placeholder{letter-spacing:.2em}
+.gate.bad .field{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.invite{display:none;position:relative;max-width:560px;margin:44px auto 0;padding:clamp(34px,5vw,54px) clamp(24px,4vw,50px);border:1px solid rgba(210,174,114,.55);border-radius:6px;background:linear-gradient(160deg,rgba(210,174,114,.10),rgba(10,8,20,.6) 55%)}
+.invite::before{content:"";position:absolute;inset:9px;border:1px solid rgba(210,174,114,.2);border-radius:3px;pointer-events:none}
+.invite.show{display:block;animation:rise .9s ease}
+.invite .k{font-family:var(--caps);font-size:12px;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--gold)}
+.invite .neon{display:block;font-size:clamp(58px,8vw,92px);margin:6px 0 4px}
+.invite h3{font-size:clamp(17px,2vw,21px);letter-spacing:.16em;line-height:1.5}
+.invite p{color:var(--dim);margin-top:14px;font-size:16px}
+.invite small{display:block;margin-top:20px;font-size:13px;color:var(--faint)}
+.demo{margin-top:22px;font-size:13px;color:var(--faint)}
+.demo b{font-weight:400;color:var(--dim);letter-spacing:.14em}
 
 /* Soirées */
 .nights{margin-top:clamp(46px,6vw,70px);border-top:1px solid var(--line)}
@@ -194,15 +259,21 @@ html.has-intro #intro{display:grid}
 
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
-  .spark,.hero .sign,.band div{animation:none}
+  .spark,.hero .sign,.cue i{animation:none}
   html{scroll-behavior:auto}
 }
+@media (max-width:1080px){.links a:not(.btn){display:none}}
 @media (max-width:860px){
   body{font-size:16px}
-  .links a:not(.btn){display:none}
+  .hero .cta{flex-direction:column;align-items:center;width:100%}
+  .hero .cta .btn{width:min(100%,330px);padding:0 16px;letter-spacing:.14em;font-size:11.5px}
   .nav .wrap{height:68px}.brand{font-size:32px}
   .lieu .grid,.menu{grid-template-columns:1fr}
-  .cards,.infos{grid-template-columns:1fr}
+  .cards,.infos,.picks{grid-template-columns:1fr}
+  .field{flex-direction:column}
+  .field .btn{width:100%}
+  .pick{padding:34px 22px 28px}
+  .steps{gap:10px 22px;font-size:11px}
   .night{grid-template-columns:1fr;gap:8px;padding:26px 0}
   .night:hover{padding-left:0}
   .neon{font-size:1.5em}
@@ -238,8 +309,9 @@ html.has-intro #intro{display:grid}
     <nav class="links" aria-label="Navigation principale">
       <a href="#lieu">Le lieu</a>
       <a href="#carte">La carte</a>
+      <a href="#vote">Le vote</a>
       <a href="#soirees">Les soirées</a>
-      <a href="#infos">Infos</a>
+      <a href="#acces">Accès habitués</a>
       <a class="btn" href="#reserver">Réserver</a>
     </nav>
   </div>
@@ -261,13 +333,10 @@ html.has-intro #intro{display:grid}
     <p class="lede">La soirée continue derrière La Caravane.</p>
     <div class="cta">
       <a class="btn full" href="#reserver">Réserver une table</a>
-      <a class="btn" href="#carte">Découvrir la carte</a>
+      <a class="btn" href="#vote">Voter pour le cocktail signature</a>
     </div>
   </div>
-  <div class="band" aria-hidden="true"><div>
-    <span>Cocktails signatures</span><span>Cuisine à partager</span><span>DJ sets</span><span>Champagne</span><span>Bétheny · Reims</span><span>Derrière La Caravane</span>
-    <span>Cocktails signatures</span><span>Cuisine à partager</span><span>DJ sets</span><span>Champagne</span><span>Bétheny · Reims</span><span>Derrière La Caravane</span>
-  </div></div>
+  <a class="cue" href="#lieu" aria-label="Découvrir le lieu"><span>Découvrir</span><i></i></a>
 </section>
 
 <section class="lieu" id="lieu">
@@ -339,6 +408,54 @@ html.has-intro #intro{display:grid}
   </div>
 </section>
 
+<section class="vote" id="vote">
+  <div class="wrap">
+    <div class="top rv">
+      <p class="kicker c">Le vote</p>
+      <h2>Choisissez notre cocktail <span class="neon">signature</span></h2>
+      <p>Trois créations sont en lice. Une seule entrera à la carte le soir de l'ouverture, et c'est vous qui décidez. Le résultat sera dévoilé au comptoir.</p>
+      <p class="steps" aria-hidden="true"><span class="on" id="st1"><b>01</b>Choisissez</span><span id="st2"><b>02</b>Signez votre vote</span><span id="st3"><b>03</b>Rendez-vous à l'ouverture</span></p>
+    </div>
+    <div class="picks rv" id="picks">
+      <button class="pick" type="button" aria-pressed="false" data-name="Minuit Docks">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 14h38c0 13-8.5 21-19 21s-19-8-19-21z"/><path d="M32 35v19"/><path d="M22 56h20"/><path d="M15 21h34"/><circle cx="26" cy="17" r="1.5"/><circle cx="32" cy="16" r="1.5"/><circle cx="38" cy="17" r="1.5"/></svg>
+        <span class="num">N° 1</span><span class="nm">Minuit Docks</span>
+        <span class="ds">Rhum ambré, café froid, fève tonka, bitter cacao. Servi en coupe, trois grains de café.</span>
+        <span class="go">Je vote pour lui</span>
+      </button>
+      <button class="pick" type="button" aria-pressed="false" data-name="Velours">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 6h22l-2 50H23z"/><path d="M22 20h20"/><path d="M38 6l7-5"/><path d="M27 28h8v8h-8z"/><path d="M30 40h8v8h-8z"/><circle cx="29" cy="14" r="2"/></svg>
+        <span class="num">N° 2</span><span class="nm">Velours</span>
+        <span class="ds">Vodka, framboise, hibiscus, citron jaune, blanc d'œuf. Servi long, sur glace.</span>
+        <span class="go">Je vote pour lui</span>
+      </button>
+      <button class="pick" type="button" aria-pressed="false" data-name="Fumé Rémois">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 20h36l-4 36H18z"/><path d="M16 34h32"/><path d="M26 38h12v12H26z"/><path d="M24 14c0-4 4-4 4-8"/><path d="M32 14c0-4 4-4 4-8"/><path d="M40 14c0-4 4-4 4-8"/></svg>
+        <span class="num">N° 3</span><span class="nm">Fumé Rémois</span>
+        <span class="ds">Whisky tourbé, ratafia champenois, miel, zeste d'orange. Servi sur un glaçon, sous cloche fumée.</span>
+        <span class="go">Je vote pour lui</span>
+      </button>
+    </div>
+    <form class="ballot" id="ballot" novalidate>
+      <div>
+        <p class="your">Votre choix : <b id="yourPick"></b></p>
+        <div class="field">
+          <input type="email" id="vEmail" name="email" placeholder="Votre adresse e-mail" autocomplete="email" required aria-label="Votre adresse e-mail">
+          <button class="btn full" type="submit">Valider mon vote</button>
+        </div>
+        <label class="consent"><input type="checkbox" id="vOk" required><span>J'accepte que La Suite utilise mon adresse e-mail pour enregistrer mon vote et m'annoncer le résultat et la date d'ouverture. Un vote par adresse, désinscription possible à tout moment.</span></label>
+        <p class="msg" id="vMsg" role="alert"></p>
+      </div>
+    </form>
+    <div class="thanks" id="thanks" aria-live="polite">
+      <span class="neon">Merci</span>
+      <p>Votre vote pour <b id="thanksPick"></b> est enregistré. Le cocktail gagnant sera dévoilé le soir de l'ouverture.</p>
+      <button class="linkbtn" type="button" id="revote">Modifier mon vote</button>
+    </div>
+    <p class="note rv">Cocktails présentés à titre d'exemple. Version de démonstration : le vote reste sur cet appareil et n'est pas encore transmis.</p>
+  </div>
+</section>
+
 <section id="soirees">
   <div class="wrap">
     <div class="rv">
@@ -363,6 +480,31 @@ html.has-intro #intro{display:grid}
       <p class="rv">Même équipe, même goût de la fête. La Caravane reste la grande salle des soirées à thème et des privatisations ; La Suite en est la version tamisée, pour les cocktails et les dîners qui s'éternisent.</p>
       <a class="textlink rv" href="https://lacaravanereims.com/" target="_blank" rel="noopener">Découvrir La Caravane</a>
     </div></div>
+  </div>
+</section>
+
+<section class="acces" id="acces">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker c">Accès habitués</p>
+      <h2>Vous avez le <span class="neon">mot de passe</span> ?</h2>
+      <p class="sub">Les inscrits de La Caravane le reçoivent avant tout le monde. Saisissez-le pour ouvrir la porte de La Suite et débloquer votre invitation.</p>
+    </div>
+    <form class="gate rv" id="gate" novalidate>
+      <div class="field">
+        <input type="text" id="gCode" placeholder="Mot de passe" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mot de passe">
+        <button class="btn" type="submit">Entrer</button>
+      </div>
+      <p class="msg" id="gMsg" role="alert"></p>
+    </form>
+    <div class="invite" id="invite" aria-live="polite">
+      <p class="k">Invitation personnelle</p>
+      <span class="neon">Bienvenue</span>
+      <h3>Soirée d'ouverture de La Suite</h3>
+      <p>Entrée prioritaire et une coupe de champagne offerte, sur présentation de cette invitation au comptoir.</p>
+      <small>Avantage donné à titre d'exemple, à définir.</small>
+    </div>
+    <p class="demo">Démonstration : essayez le mot de passe <b>CARAVANE</b></p>
   </div>
 </section>
 
@@ -409,6 +551,41 @@ html.has-intro #intro{display:grid}
     intro.addEventListener("click",function(){leave(true)});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")leave(true)},{once:true});
   }
+
+  /* Vote du cocktail signature (démonstration : rien n'est envoyé) */
+  (function(){
+    var picks=document.getElementById("picks"),cards=picks.querySelectorAll(".pick"),ballot=document.getElementById("ballot"),
+        thanks=document.getElementById("thanks"),msg=document.getElementById("vMsg"),email=document.getElementById("vEmail"),ok=document.getElementById("vOk"),choice=null;
+    function step(n){[1,2,3].forEach(function(i){document.getElementById("st"+i).classList.toggle("on",i===n)})}
+    function select(name){choice=name;cards.forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.name===name))});
+      picks.classList.toggle("chosen",!!name);document.getElementById("yourPick").textContent=name||"";}
+    function done(name){select(name);picks.classList.add("locked");ballot.classList.remove("open");
+      document.getElementById("thanksPick").textContent=name;thanks.classList.add("show");step(3)}
+    cards.forEach(function(c){c.addEventListener("click",function(){select(c.dataset.name);ballot.classList.add("open");step(2);msg.textContent="";
+      setTimeout(function(){try{email.focus({preventScroll:true})}catch(e){}},350)})});
+    ballot.addEventListener("submit",function(e){e.preventDefault();
+      if(!choice){msg.textContent="Choisissez d'abord un cocktail.";return}
+      if(!email.value||!email.checkValidity()){msg.textContent="Indiquez une adresse e-mail valide.";email.focus();return}
+      if(!ok.checked){msg.textContent="Cochez la case pour valider votre vote.";return}
+      try{localStorage.setItem("ls-vote",choice)}catch(err){}
+      done(choice)});
+    document.getElementById("revote").addEventListener("click",function(){try{localStorage.removeItem("ls-vote")}catch(err){}
+      thanks.classList.remove("show");picks.classList.remove("locked");select(null);step(1)});
+    var saved=null;try{saved=localStorage.getItem("ls-vote")}catch(err){}
+    if(saved&&picks.querySelector('[data-name="'+saved+'"]'))done(saved);
+  })();
+
+  /* Accès habitués (démonstration : contrôle fait dans le navigateur) */
+  (function(){
+    var gate=document.getElementById("gate"),code=document.getElementById("gCode"),msg=document.getElementById("gMsg"),inv=document.getElementById("invite");
+    var PASS="CARAVANE";
+    function open(){inv.classList.add("show");gate.style.display="none";document.querySelector(".demo").style.display="none"}
+    gate.addEventListener("submit",function(e){e.preventDefault();
+      var v=code.value.trim().toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g,"");
+      if(v===PASS){msg.textContent="";try{sessionStorage.setItem("ls-acces","1")}catch(err){}open()}
+      else{msg.textContent=v?"Ce n'est pas le bon mot de passe.":"Saisissez le mot de passe.";gate.classList.remove("bad");void gate.offsetWidth;gate.classList.add("bad")}});
+    try{if(sessionStorage.getItem("ls-acces")==="1")open()}catch(err){}
+  })();
 
   var nav=document.getElementById("nav");
   function onS(){nav.classList.toggle("on",window.scrollY>30)}
